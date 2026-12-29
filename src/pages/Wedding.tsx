@@ -72,9 +72,9 @@ const CountdownBox = ({ value, label }: { value: number; label: string }) => (
 );
 
 const WeddingContent = () => {
-  const { weddingData, openMediaStudio } = useWeddingMedia();
+  const { weddingData, galleryPhotos, openMediaStudio } = useWeddingMedia();
   const { theme, toggleTheme } = useTheme();
-  const { couple, dates, hero, events, gallery, venue, music, footer } = weddingData;
+  const { couple, dates, hero, events, venue, music, footer } = weddingData;
 
   const countdown = useCountdown(dates.ceremonyISO);
   const [entered, setEntered] = useState(() => {
@@ -109,9 +109,10 @@ const WeddingContent = () => {
     setMenuOpen(false);
   };
 
+  // Updated WhatsApp Share message for Manan & Mansi
   const buildWhatsappShareUrl = () => {
     const pageUrl = typeof window !== "undefined" ? window.location.href : "";
-    const text = `You are warmly invited to the royal wedding celebration of ${couple.groomName} & ${couple.brideName} on ${dates.displayDate} in ${dates.city}.\n\nView invitation, ceremonies & travel details:\n${pageUrl}`;
+    const text = `आप सादर आमंत्रित हैं — ${couple.groomName} एवं ${couple.brideName} के शुभ विवाह में।\n\n📅 शुभ विवाह: ${dates.displayDate}\n📍 स्थान: ${venue.name}, ${venue.addressLine}, ${venue.cityPostal}\n📞 संपर्क: ${venue.contactPerson} — ${venue.contactPhone}\n\n#SabKaMaAn\n\nविस्तृत निमंत्रण देखें:\n${pageUrl}`;
     return `https://wa.me/?text=${encodeURIComponent(text)}`;
   };
 
@@ -349,13 +350,13 @@ const WeddingContent = () => {
             className="w-28 h-28 text-[#E8D5A3]/60 absolute top-16 right-4 hidden sm:block"
           />
 
-          <div className="relative z-10 px-5 max-w-4xl pt-12">
-            <p className="font-script text-3xl sm:text-5xl text-[#E8D5A3] mb-3 animate-fade-up">
+          <div className="relative z-10 px-5 max-w-4xl pt-16">
+            <p className="font-script text-2xl sm:text-4xl text-[#E8D5A3] mb-3 animate-fade-up">
               {hero.kicker}
             </p>
-            <h1 className="font-serif-display text-6xl sm:text-8xl md:text-9xl text-white font-light leading-none">
+            <h1 className="font-serif-display text-4xl sm:text-6xl md:text-7xl text-white font-light leading-tight">
               {couple.groomName}{" "}
-              <span className="font-script text-[#E8D5A3] inline-block animate-float mx-1">
+              <span className="font-script text-[#E8D5A3] inline-block animate-float mx-2">
                 &amp;
               </span>{" "}
               {couple.brideName}
@@ -367,7 +368,7 @@ const WeddingContent = () => {
             >
               <span className="h-px w-10 sm:w-16 bg-[#E8D5A3]/60" />
               <Calendar className="w-4 h-4 text-[#E8D5A3]" aria-hidden="true" />
-              <span className="uppercase tracking-[0.26em] text-xs sm:text-sm">
+              <span className="uppercase tracking-[0.22em] text-xs sm:text-sm">
                 {dates.displayDate} · {dates.city}
               </span>
               <span className="h-px w-10 sm:w-16 bg-[#E8D5A3]/60" />
@@ -422,7 +423,7 @@ const WeddingContent = () => {
           </div>
         </section>
 
-        {/* 4. FAMILY BLESSINGS ("With the Blessings of Our Families") */}
+        {/* 4. FAMILY BLESSINGS */}
         <FamilyBlessingsSection
           data={WEDDING_DATA}
           whatsappShareUrl={buildWhatsappShareUrl()}
@@ -445,8 +446,8 @@ const WeddingContent = () => {
           onNavigateMandap={() => scrollTo("mandap")}
         />
 
-        {/* 8. COUPLE MEMORIES GALLERY & LIGHTBOX */}
-        <GallerySection gallery={gallery} />
+        {/* 8. COUPLE MEMORIES GALLERY & LIGHTBOX (Cloud Photos connected) */}
+        <GallerySection gallery={galleryPhotos} />
 
         {/* 9. GUEST TRAVEL GUIDE & VENUE */}
         <TravelGuideSection data={WEDDING_DATA} />

@@ -44,6 +44,23 @@ const GaneshaEmblem = ({ className = "" }: { className?: string }) => {
   );
 };
 
+// Helper: Gagan Anand (Sonu) ko highlight karne ke liye
+const renderGroomParents = (text: string) => {
+  const highlight = "Sh. Gagan Anand (Sonu)";
+  if (!text.includes(highlight)) return text;
+  const parts = text.split(highlight);
+  return parts.map((part, idx) => (
+    <span key={idx}>
+      {part}
+      {idx < parts.length - 1 && (
+        <span className="text-amber-300 font-bold underline decoration-amber-400/70 underline-offset-4">
+          {highlight}
+        </span>
+      )}
+    </span>
+  ));
+};
+
 export const FamilyBlessingsSection = ({
   data,
   whatsappShareUrl,
@@ -102,7 +119,9 @@ export const FamilyBlessingsSection = ({
                 
                 {/* Parents Box with Inner Glow */}
                 <div className="rounded-2xl border border-amber-500/30 bg-black/30 px-6 py-7 space-y-2 shadow-inner hover:bg-black/50 hover:border-amber-400/50 transition-all duration-500 group/parents">
-                  <p className="text-amber-100 font-semibold text-base group-hover/parents:text-amber-300 transition-colors">{couple.groomParents}</p>
+                  <p className="text-amber-100 font-semibold text-base group-hover/parents:text-amber-300 transition-colors">
+                    {renderGroomParents(couple.groomParents)}
+                  </p>
                   <p className="font-script text-2xl text-amber-500 leading-none animate-pulse">&amp;</p>
                   <p className="text-amber-100 font-semibold text-base group-hover/parents:text-amber-300 transition-colors">{couple.brideParents}</p>
                 </div>
