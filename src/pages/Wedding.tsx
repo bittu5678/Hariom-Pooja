@@ -91,7 +91,6 @@ const WeddingContent = () => {
   const [scrolled, setScrolled] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
 
-  // Trigger velvet parda curtain opening once the guest enters the main celebration
   useEffect(() => {
     if (!entered) return;
     const id = window.requestAnimationFrame(() => setShowCurtain(true));
@@ -109,10 +108,10 @@ const WeddingContent = () => {
     setMenuOpen(false);
   };
 
-  // Updated WhatsApp Share message for Manan & Mansi
+  // WhatsApp share message for Hariom & Pooja (Yadav Parivar)
   const buildWhatsappShareUrl = () => {
     const pageUrl = typeof window !== "undefined" ? window.location.href : "";
-    const text = `आप सादर आमंत्रित हैं — ${couple.groomName} एवं ${couple.brideName} के शुभ विवाह में।\n\n📅 शुभ विवाह: ${dates.displayDate}\n📍 स्थान: ${venue.name}, ${venue.addressLine}, ${venue.cityPostal}\n📞 संपर्क: ${venue.contactPerson} — ${venue.contactPhone}\n\n#SabKaMaAn\n\nविस्तृत निमंत्रण देखें:\n${pageUrl}`;
+    const text = `आप सादर आमंत्रित हैं — ${couple.groomName} एवं ${couple.brideName} के शुभ विवाह में (Yadav Parivar)।\n\n📅 शुभ विवाह: ${dates.displayDate}\n📍 स्थान: ${venue.name}, ${venue.addressLine}, ${venue.cityPostal}\n📞 संपर्क: ${venue.contactPerson} — ${venue.contactPhone}\n\n#HariomWedsPooja\n\nविस्तृत निमंत्रण देखें:\n${pageUrl}`;
     return `https://wa.me/?text=${encodeURIComponent(text)}`;
   };
 
@@ -329,7 +328,6 @@ const WeddingContent = () => {
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#4A0718]/75 via-[#70152C]/45 to-[#4A0718]/88" />
 
-          {/* Preserved Velvet Curtain (Parda) Opening Animation */}
           {showCurtain && (
             <>
               <div aria-hidden="true" className="curtain-valance" />
@@ -340,7 +338,6 @@ const WeddingContent = () => {
             </>
           )}
 
-          {/* Floral Corner Filigree */}
           <FloralCorner
             position="top-left"
             className="w-28 h-28 text-[#E8D5A3]/60 absolute top-16 left-4 hidden sm:block"

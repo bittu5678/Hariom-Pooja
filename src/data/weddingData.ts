@@ -1,14 +1,14 @@
 import heroImg from "@/assets/wedding-hero.jpg";
-import groomPortrait from "@/assets/images/royal_indian_groom_1795604385254.jpg";
-import bridePortrait from "@/assets/images/royal_indian_bride_1795604385448.jpg";
-import g1 from "@/assets/gallery-1.jpg";
+import groomPortrait from "@/assets/images/royal_indian_groom_1795604385254.jpeg";
+import bridePortrait from "@/assets/images/royal_indian_bride_1795604385448.jpg.jpeg";
+import g1 from "@/assets/gallery-1.jpeg";
 import g2 from "@/assets/gallery-2.jpg";
 import g3 from "@/assets/gallery-3.jpg";
-import g4 from "@/assets/gallery-4.jpg";
-import g5 from "@/assets/gallery-5.jpg";
+import g4 from "@/assets/gallery-4.jpeg";
+import g5 from "@/assets/gallery-5.jpeg";
 import g6 from "@/assets/gallery-6.jpg";
 import g7 from "@/assets/gallery-7.jpg";
-import g8 from "@/assets/gallery-8.jpg";
+import g8 from "@/assets/gallery-8.jpeg";
 import g9 from "@/assets/gallery-9.jpg";
 import haldiPoster from "@/assets/images/haldi_ceremony_cinema_1795608185200.jpg";
 import mehendiPoster from "@/assets/images/mehendi_ceremony_cinema_1795608187030.jpg";
@@ -238,58 +238,54 @@ export const CEREMONY_MEDIA: Record<
 
 export const WEDDING_DATA: WeddingConfig = {
   envelope: {
-    title: "Wedding Invitation",
-    subtitle: "Two Souls • One Destiny · #SabKaMaAn",
+    title: "Yadav Parivar",
+    subtitle: "Shubh Vivah · Hariom ♥ Pooja",
     buttonLabel: "Open Your Invitation",
     letterHeading: "॥ श्री गणेशाय नमः ॥",
     letterNote:
-      "विघ्न हरण मंगल करण, श्री गणपति महाराज। प्रथम निमन्त्रण आपको, पूर्ण कीजिए सब काज॥ With the Divine Blessings of Shyam Baba Ji and the Love & Blessings of Our Beloved Grandparents.",
+      "Yadav Parivar cordially invites you to the sacred wedding celebrations of Hariom & Pooja. Your blessings and presence will make our joy complete.",
   },
   couple: {
-    groomName: "Manan",
-    brideName: "Mansi",
+    groomName: "Hariom",
+    brideName: "Pooja",
     groomImage: groomPortrait,
     brideImage: bridePortrait,
     couplePhoto: "",
-    monogram: "Ma ♥ An",
-    hashtag: "#SabKaMaAn",
-    groomParents:
-      "S/o Smt. Poonam Anand & Sh. Gagan Anand (Sonu)",
-    brideParents:
-      "D/o Smt. Jyoti Sharma & Sh. Ajay Sharma",
+    monogram: "H ♥ P",
+    hashtag: "#HariomWedsPooja",
+    groomParents: "Son of Shri Virendra Yadav",
+    brideParents: "Daughter of Shri Vinod Yadav",
   },
   invitationCard: {
     showGaneshEmblem: true,
-    title: "Wedding Ceremony Invitation",
-    leadLine:
-      "With the Divine Blessings of Shyam Baba Ji and the Love & Blessings of Our Beloved Grandparents (Smt. Raj Anand & Late Sh. Prem Sagar Anand)",
+    title: "Wedding Invitation",
+    leadLine: "Yadav Parivar warmly invites you to the wedding of",
     heartfeltMessage:
-      "Together with our families, we joyfully invite you to celebrate the wedding ceremony of our beloved son Manan with Mansi. Your presence and blessings will make our joy complete.",
+      "With the blessings of Lord Ganesha and our elders, we invite you and your family to grace the wedding ceremonies of Hariom and Pooja with your presence and aashirwad.",
   },
   dates: {
-    ceremonyISO: "2027-01-23T19:00:00",
-    ceremonyEndISO: "2027-01-23T23:30:00",
-    displayDate: "Saturday, 23rd January 2027",
-    city: "Delhi",
+    ceremonyISO: "2027-04-21T19:00:00",
+    ceremonyEndISO: "2027-04-21T23:30:00",
+    displayDate: "21 April 2027",
+    city: "Bahadurgarh Road, Jhaudiman-Goykhas",
   },
   welcome: {
-    celebrationKicker: "Two Souls • One Destiny",
-    togetherLabel: "Ma ♥ An",
-    journeySubtitle: "Manan weds Mansi · #SabKaMaAn",
+    celebrationKicker: "A Celebration of Love",
+    togetherLabel: "Hariom ♥ Pooja",
+    journeySubtitle: "Two Souls, One Beautiful Journey",
     enterButtonLabel: "✦ Enter Wedding Celebration ✦",
   },
   hero: {
-    kicker: "With best compliments from all the Anand Family",
+    kicker: "Yadav Parivar invites you with love",
     image: heroImg,
     ctaLabel: "Explore the Celebrations",
   },
   mandap: {
     kicker: "The Sacred Mandap",
-    title: "Wedding Ceremony & Doli",
-    muhuratLabel:
-      "Saturday, 23rd January 2027 · Baraat Departure 07:00 PM · Dinner 08:00 PM",
+    title: "Shubh Vivah & Vedic Pheras",
+    muhuratLabel: "21 April 2027 · Shubh Vivah",
     ritualNote:
-      "Baraat will depart from 6/11, Vijay Nagar, Double Storey, Delhi-110009. Doli: Taaron Ki Chhaon Mein. Wedding Venue: Shree Laxmi Palace (Shyam Giri Baba Mandir), Shastri Park, Near IT Building.",
+      "Haldi & Mehendi on 20 April 2027. Sadi (Wedding) on 21 April 2027. Vidai on 22 April 2027. Venue: Sai Kripa Palace, Bahadurgarh Road, opposite Badhua Mor, Jhaudiman-Goykhas.",
     videoUrl: CEREMONY_MEDIA.ceremony.videoUrl,
     isVideoPlaceholder: CEREMONY_MEDIA.ceremony.isVideoPlaceholder,
     posterUrl: CEREMONY_MEDIA.ceremony.posterUrl,
@@ -304,25 +300,23 @@ export const WEDDING_DATA: WeddingConfig = {
     sanskritOpening: "॥ श्री गणेशाय नमः ॥",
     heading: "With the Blessings of Our Families",
     messageParagraphs: [
-      "विघ्न हरण मंगल करण, श्री गणपति महाराज। प्रथम निमन्त्रण आपको, पूर्ण कीजिए सब काज॥",
-      "With the Divine Blessings of Shyam Baba Ji and the Love & Blessings of Our Beloved Grandparents — Smt. Raj Anand & Late Sh. Prem Sagar Anand — we invite you to the Wedding Ceremony of their beloved Son Manan (S/o Smt. Poonam Anand & Sh. Gagan Anand [Sonu]) with Mansi (D/o Smt. Jyoti Sharma & Sh. Ajay Sharma).",
+      "Yadav Parivar invites you with joy to celebrate the union of Hariom (S/o Shri Virendra Yadav) and Pooja (D/o Shri Vinod Yadav).",
+      "Your presence, warm wishes, and blessings will make our Haldi, Mehendi, Sadi, and Vidai ceremonies truly memorable.",
     ],
     specialBlessing:
-      "May Shyam Baba Ji and our beloved grandparents shower endless love, harmony, and prosperity upon Manan & Mansi. #SabKaMaAn",
-    signature:
-      "With best compliments from: All the Anand Family, Dhingra Family, Chhabra Family, Shyam Parivar, Bareja Family, Sardar Mahender Singh Bhalla, Sh. Ajit Kasana, Sh. Rakesh Butola (Deepu), Sh. Manish Kumar, Sh. Parveen Kumar, Sh. Sanjay Sharma, Sh. Naman Anand, Sh. Aman Anand & near and dear ones.",
+      "May Lord Ganesha bless Hariom and Pooja with a lifetime of love, happiness, and prosperity.",
+    signature: "With love & warm regards, Yadav Parivar",
   },
   events: [
     {
       id: "haldi",
-      name: "Haldi",
-      sceneTitle: "Haldi Ceremony & Lunch",
-      date: "Friday, 22nd January 2027",
-      time: "12:00 Noon (Lunch 01:00 PM)",
-      venue:
-        "Resi. 2231-32, Shora Kothi, Ghanta Ghar, Delhi-110007 (Near Rajdhani Public School)",
+      name: "Haldi & Mehendi",
+      sceneTitle: "Haldi & Mehendi Ceremony",
+      date: "20 April 2027",
+      time: "Day",
+      venue: "Sai Kripa Palace, Bahadurgarh Road, Opposite Badhua Mor, Jhaudiman-Goykhas",
       attire: "",
-      description: "Golden Moments — Haldi followed by lunch.",
+      description: "Traditional Haldi & Mehendi rituals with family and friends.",
       highlights: [],
       accentColor: "#B7791F",
       badgeBg: "#FEF3C7",
@@ -332,13 +326,12 @@ export const WEDDING_DATA: WeddingConfig = {
     {
       id: "mehendi",
       name: "Mehendi",
-      sceneTitle: "Mehendi & Dinner",
-      date: "Friday, 22nd January 2027",
-      time: "06:00 PM (Dinner 07:00 PM)",
-      venue:
-        "Resi. 2231-32, Shora Kothi, Ghanta Ghar, Delhi-110007 (Near Rajdhani Public School)",
+      sceneTitle: "Mehendi Celebration",
+      date: "20 April 2027",
+      time: "Day",
+      venue: "Sai Kripa Palace, Bahadurgarh Road, Opposite Badhua Mor, Jhaudiman-Goykhas",
       attire: "",
-      description: "Golden Moments — Mehendi followed by dinner.",
+      description: "Mehendi ceremony with music and joy.",
       highlights: [],
       accentColor: "#276749",
       badgeBg: "#E6F4EA",
@@ -347,14 +340,13 @@ export const WEDDING_DATA: WeddingConfig = {
     },
     {
       id: "sangeet",
-      name: "Baraat",
-      sceneTitle: "Departure of Baraat & Dinner",
-      date: "Saturday, 23rd January 2027",
-      time: "07:00 PM (Dinner 08:00 PM)",
-      venue: "6/11, Vijay Nagar, Double Storey, Delhi-110009",
+      name: "Sangeet",
+      sceneTitle: "Pre-Wedding Celebration",
+      date: "20 April 2027",
+      time: "Evening",
+      venue: "Sai Kripa Palace, Bahadurgarh Road, Opposite Badhua Mor, Jhaudiman-Goykhas",
       attire: "",
-      description:
-        "Departure of Baraat from Vijay Nagar. Doli: Taaron Ki Chhaon Mein.",
+      description: "Musical evening with family.",
       highlights: [],
       accentColor: "#4A0718",
       badgeBg: "#F9E6EC",
@@ -363,14 +355,13 @@ export const WEDDING_DATA: WeddingConfig = {
     },
     {
       id: "ceremony",
-      name: "Wedding Ceremony",
-      sceneTitle: "Manan weds Mansi",
-      date: "Saturday, 23rd January 2027",
-      time: "Night",
-      venue:
-        "Shree Laxmi Palace (Shyam Giri Baba Mandir), Shastri Park, Near IT Building",
+      name: "Sadi (Wedding)",
+      sceneTitle: "Hariom weds Pooja",
+      date: "21 April 2027",
+      time: "Shubh Muhurat",
+      venue: "Sai Kripa Palace, Bahadurgarh Road, Opposite Badhua Mor, Jhaudiman-Goykhas",
       attire: "",
-      description: "Wedding Ceremony of Manan & Mansi at Shree Laxmi Palace.",
+      description: "The sacred wedding ceremony of Hariom & Pooja.",
       highlights: [],
       accentColor: "#70152C",
       badgeBg: "#FCE8EC",
@@ -379,14 +370,13 @@ export const WEDDING_DATA: WeddingConfig = {
     },
     {
       id: "reception",
-      name: "Doli & Dinner",
-      sceneTitle: "Doli — Taaron Ki Chhaon Mein",
-      date: "Saturday, 23rd January 2027",
-      time: "Following Ceremony",
-      venue:
-        "Shree Laxmi Palace (Shyam Giri Baba Mandir), Shastri Park, Near IT Building",
+      name: "Vidai",
+      sceneTitle: "Vidai Ceremony",
+      date: "22 April 2027",
+      time: "As per rituals",
+      venue: "Sai Kripa Palace, Bahadurgarh Road, Opposite Badhua Mor, Jhaudiman-Goykhas",
       attire: "",
-      description: "Doli ceremony followed by dinner at the wedding venue.",
+      description: "Emotional Vidai ceremony of Pooja with blessings.",
       highlights: [],
       accentColor: "#8C6726",
       badgeBg: "#F7EFE0",
@@ -395,39 +385,39 @@ export const WEDDING_DATA: WeddingConfig = {
     },
   ],
   gallery: [
-    { src: g1, alt: "Bridal portrait in traditional crimson lehenga and gold jewelry", caption: "Bridal Radiance", category: "Portraits", w: 768, h: 1024 },
-    { src: g2, alt: "Intricate mehendi henna patterns on hands", caption: "Mehendi Artistry", category: "Rituals", w: 1024, h: 768 },
-    { src: g3, alt: "Couple silhouette together at golden sunset", caption: "Golden Hour", category: "Portraits", w: 1024, h: 1024 },
-    { src: g4, alt: "Fresh marigold garlands and rose petals", caption: "Marigold & Rose", category: "Rituals", w: 1024, h: 768 },
-    { src: g5, alt: "Joyful haldi ceremony celebration", caption: "Haldi Morning", category: "Rituals", w: 768, h: 1024 },
-    { src: g6, alt: "Wedding rings resting delicately on rose petals", caption: "Sacred Promise", category: "Ceremony", w: 1024, h: 1024 },
-    { src: g7, alt: "Sangeet evening illuminated with warm fairy lights", caption: "Sangeet Lights", category: "Ceremony", w: 1024, h: 768 },
-    { src: g8, alt: "Couple smiling and laughing together", caption: "Shared Laughter", category: "Portraits", w: 768, h: 1024 },
-    { src: g9, alt: "Floral wedding mandap with flowing ivory drapes", caption: "The Mandap", category: "Ceremony", w: 1024, h: 768 },
+    { src: g1, alt: "Wedding memory 1", caption: "Cherished Moment", category: "Ceremony", w: 1024, h: 1024 },
+    { src: g4, alt: "Wedding memory 4", caption: "Beautiful Memories", category: "Ceremony", w: 1024, h: 768 },
+    { src: g5, alt: "Wedding memory 5", caption: "Haldi Moments", category: "Rituals", w: 768, h: 1024 },
+    { src: g8, alt: "Wedding memory 8", caption: "Shared Laughter", category: "Portraits", w: 768, h: 1024 },
+    { src: g2, alt: "Mehendi patterns", caption: "Mehendi Artistry", category: "Rituals", w: 1024, h: 768 },
+    { src: g3, alt: "Couple silhouette", caption: "Golden Hour", category: "Portraits", w: 1024, h: 1024 },
+    { src: g6, alt: "Wedding rings", caption: "Sacred Promise", category: "Ceremony", w: 1024, h: 1024 },
+    { src: g7, alt: "Sangeet lights", caption: "Sangeet Lights", category: "Ceremony", w: 1024, h: 768 },
+    { src: g9, alt: "Wedding mandap", caption: "The Mandap", category: "Ceremony", w: 1024, h: 768 },
   ],
   venue: {
-    name: "Shree Laxmi Palace (Shyam Giri Baba Mandir)",
-    addressLine: "Shastri Park, Near IT Building",
-    cityPostal: "Delhi",
+    name: "Sai Kripa Palace",
+    addressLine: "Bahadurgarh Road, Opposite Badhua Mor, Jhaudiman-Goykhas",
+    cityPostal: "Bahadurgarh Road",
     mapEmbedUrl:
-      "https://maps.google.com/maps?q=Shree%20Laxmi%20Palace%20Shastri%20Park%20Delhi&t=&z=14&ie=UTF8&iwloc=&output=embed",
+      "https://maps.google.com/maps?q=Sai%20Kripa%20Palace%20Bahadurgarh%20Road&t=&z=14&ie=UTF8&iwloc=&output=embed",
     directionsUrl:
-      "https://www.google.com/maps/dir/?api=1&destination=Shree+Laxmi+Palace+Shastri+Park+Delhi",
+      "https://www.google.com/maps/dir/?api=1&destination=Sai+Kripa+Palace+Bahadurgarh+Road",
     googleMapsUrl:
-      "https://www.google.com/maps/search/?api=1&query=Shree+Laxmi+Palace+Shastri+Park+Delhi",
+      "https://www.google.com/maps/search/?api=1&query=Sai+Kripa+Palace+Bahadurgarh+Road",
     nearbyHotels: [],
     parkingInfo: "",
     transportationGuidance: "",
-    contactPerson: "Raj Anand (From)",
-    contactPhone: "9711560739, 9354291153, 7838661736",
+    contactPerson: "Yadav Parivar",
+    contactPhone: "9919606715, 6307619207, 6394928949",
   },
   music: {
     ...CEREMONY_MEDIA.ambient,
   },
   footer: {
     thankYouMessage:
-      "Two Souls • One Destiny. With best compliments from All the Anand Family and near & dear ones. We look forward to celebrating with you!",
+      "Thank you for being part of our celebration. Your presence and blessings mean the world to Yadav Parivar.",
     familySignoff:
-      "From: Raj Anand (W/o Lt. Shri Prem Sagar Anand) · 6/11, Vijay Nagar, Double Storey, Delhi-110009 · Mob: 9711560739, 9354291153, 7838661736",
+      "Yadav Parivar · Sai Kripa Palace, Bahadurgarh Road · Contact: 9919606715, 6307619207, 6394928949",
   },
 };
