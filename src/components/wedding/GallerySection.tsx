@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X, Camera } from "lucide-react";
 import { OrnamentalDivider } from "./FloralOrnaments";
-import type { GalleryPhoto } from "@/data/weddingData";
+import { WEDDING_DATA, type GalleryPhoto } from "@/data/weddingData";
 
 interface GallerySectionProps {
-  gallery: GalleryPhoto[];
+  gallery?: GalleryPhoto[];
 }
 
 const GalleryImageCard = ({
@@ -34,7 +34,7 @@ const GalleryImageCard = ({
           loaded ? "opacity-100" : "opacity-0"
         } transition-opacity duration-500`}
       />
-      
+
       {/* Elegant Overlay */}
       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent px-5 py-4 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-500 text-left">
         <p className="text-sm font-bold text-amber-100 flex items-center gap-2">
@@ -52,18 +52,31 @@ const GalleryImageCard = ({
 };
 
 export const GallerySection = ({ gallery }: GallerySectionProps) => {
+  // 🔒 Safe fallback: agar gallery undefined/empty ho toh WEDDING_DATA.gallery use karo
+  const safeGallery = useMemo<GalleryPhoto[]>(() => {
+    if (Array.isArray(gallery) && gallery.length > 0) return gallery;
+    if (Array.isArray(WEDDING_DATA?.gallery) && WEDDING_DATA.gallery.length > 0) {
+      return WEDDING_DATA.gallery;
+    }
+    return [];
+  }, [gallery]);
+
   const categories = useMemo(() => {
     const unique = Array.from(
-      new Set(gallery.map((item) => item.category).filter((c): c is string => Boolean(c)))
+      new Set(
+        safeGallery
+          .map((item) => item?.category)
+          .filter((c): c is string => Boolean(c))
+      )
     );
     return unique.length > 0 ? ["All", ...unique] : [];
-  }, [gallery]);
+  }, [safeGallery]);
 
   const [activeCategory, setActiveCategory] = useState("All");
   const filteredGallery = useMemo(() => {
-    if (activeCategory === "All" || categories.length === 0) return gallery;
-    return gallery.filter((img) => img.category === activeCategory);
-  }, [activeCategory, categories.length, gallery]);
+    if (activeCategory === "All" || categories.length === 0) return safeGallery;
+    return safeGallery.filter((img) => img?.category === activeCategory);
+  }, [activeCategory, categories.length, safeGallery]);
 
   const [lightbox, setLightbox] = useState<number | null>(null);
   const lightboxRef = useRef<HTMLDivElement>(null);
@@ -172,22 +185,28 @@ export const GallerySection = ({ gallery }: GallerySectionProps) => {
         )}
 
         {/* Royal Masonry Gallery */}
-        <ul className="columns-1 sm:columns-2 md:columns-3 gap-6 space-y-6 list-none p-0" role="list">
-          {filteredGallery.map((img, i) => (
-            <li key={img.src} className="break-inside-avoid mb-6">
-              <button
-                type="button"
-                onClick={() => setLightbox(i)}
-                className="block w-full overflow-hidden rounded-2xl border border-amber-500/30 p-1.5 bg-[#1A030A]/90 backdrop-blur-sm group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(245,158,11,0.2)] transition-all duration-500 ease-out"
-                aria-label={`Open photo ${i + 1} of ${filteredGallery.length}: ${img.alt}`}
-              >
-                <div className="overflow-hidden rounded-xl">
-                  <GalleryImageCard img={img} eager={i < 3} />
-                </div>
-              </button>
-            </li>
-          ))}
-        </ul>
+        {filteredGallery.length > 0 ? (
+          <ul className="columns-1 sm:columns-2 md:columns-3 gap-6 space-y-6 list-none p-0" role="list">
+            {filteredGallery.map((img, i) => (
+              <li key={`${img?.src ?? "photo"}-${i}`} className="break-inside-avoid mb-6">
+                <button
+                  type="button"
+                  onClick={() => setLightbox(i)}
+                  className="block w-full overflow-hidden rounded-2xl border border-amber-500/30 p-1.5 bg-[#1A030A]/90 backdrop-blur-sm group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 hover:-translate-y-2 hover:shadow-[0_15px_30px_rgba(245,158,11,0.2)] transition-all duration-500 ease-out"
+                  aria-label={`Open photo ${i + 1} of ${filteredGallery.length}: ${img?.alt ?? "Wedding memory"}`}
+                >
+                  <div className="overflow-hidden rounded-xl">
+                    <GalleryImageCard img={img} eager={i < 3} />
+                  </div>
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-center text-amber-200/70 text-sm py-10">
+            Gallery photos will be added soon.
+          </p>
+        )}
       </div>
 
       {/* Accessible Cinematic Lightbox */}
@@ -219,7 +238,7 @@ export const GallerySection = ({ gallery }: GallerySectionProps) => {
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
-          
+
           <button
             type="button"
             className="absolute left-2 sm:left-8 top-1/2 -translate-y-1/2 z-50 text-amber-200 bg-black/40 border border-amber-500/30 p-3 rounded-full hover:bg-amber-500 hover:text-[#3A0513] transition-all duration-300 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
@@ -231,7 +250,7 @@ export const GallerySection = ({ gallery }: GallerySectionProps) => {
           >
             <ChevronLeft className="w-6 h-6" aria-hidden="true" />
           </button>
-          
+
           <figure
             onClick={(e) => e.stopPropagation()}
             className="flex flex-col items-center max-w-[92vw] animate-in zoom-in-95 duration-300"
@@ -244,11 +263,14 @@ export const GallerySection = ({ gallery }: GallerySectionProps) => {
               decoding="async"
               className="max-h-[80vh] w-auto rounded-xl border-2 border-amber-500/40 shadow-[0_0_40px_rgba(245,158,11,0.2)] object-contain"
             />
-            <figcaption aria-live="polite" className="text-amber-100 text-base font-medium mt-5 text-center bg-black/40 px-6 py-2 rounded-full border border-amber-500/20">
+            <figcaption
+              aria-live="polite"
+              className="text-amber-100 text-base font-medium mt-5 text-center bg-black/40 px-6 py-2 rounded-full border border-amber-500/20"
+            >
               {filteredGallery[lightbox].caption}
             </figcaption>
           </figure>
-          
+
           <button
             type="button"
             className="absolute right-2 sm:right-8 top-1/2 -translate-y-1/2 z-50 text-amber-200 bg-black/40 border border-amber-500/30 p-3 rounded-full hover:bg-amber-500 hover:text-[#3A0513] transition-all duration-300 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
